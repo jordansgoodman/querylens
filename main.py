@@ -560,14 +560,14 @@ def flatten_explain_plans(db_path="sales_warehouse.duckdb"):
 
         # --- skip empty ---
         if not explain_json:
-            print(f"⚠️  Skipping empty plan for {view_name}")
+            print(f"Skipping empty plan for {view_name}")
             continue
 
         # --- safe parse ---
         try:
             parsed = json.loads(explain_json)
         except Exception:
-            print(f"⚠️  Invalid JSON for {view_name}")
+            print(f"Invalid JSON for {view_name}")
             continue
 
         # --- DuckDB returns array ---
