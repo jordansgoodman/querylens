@@ -574,7 +574,7 @@ def flatten_explain_plans(db_path="sales_warehouse.duckdb"):
         if isinstance(parsed, list) and parsed:
             root = parsed[0]
         else:
-            print(f"⚠️  Unexpected plan shape for {view_name}")
+            print(f"  Unexpected plan shape for {view_name}")
             continue
 
         walk(root, view_name)
