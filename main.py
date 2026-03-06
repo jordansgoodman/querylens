@@ -477,13 +477,13 @@ def capture_explain_plans(db_path="sales_warehouse.duckdb"):
             # DuckDB returns rows like:
             # [('physical_plan', '[ ...json... ]')]
             if not rows or len(rows[0]) < 2:
-                print(f"⚠️  No explain output for {view_name}")
+                print(f" No explain output for {view_name}")
                 continue
 
             explain_json = rows[0][1]
 
             if not explain_json:
-                print(f"⚠️  Empty explain JSON for {view_name}")
+                print(f"Empty explain JSON for {view_name}")
                 continue
 
             conn.execute(
@@ -495,7 +495,7 @@ def capture_explain_plans(db_path="sales_warehouse.duckdb"):
             )
 
         except Exception as e:
-            print(f"❌ Failed for {view_name}: {e}")
+            print(f"Failed for {view_name}: {e}")
 
     conn.close()
 
@@ -895,6 +895,5 @@ if __name__ == "__main__":
     initdb()
     capture_explain_plans()
     flatten_explain_plans()
-    # score_plan()
     generate_recommendations()
     print("Sales warehouse created + populated.")
